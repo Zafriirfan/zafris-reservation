@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve a dinner table at Zafri's Reservation — wood-fired seasonal dining with real-time availability across the Main Dining Room, Chef's Counter, Garden Patio, and Wine Cellar Booth.">
+  <title>Zafri's Reservation — Dinner Reservations</title>
+  <link rel="preload" as="image" href="assets/hero-dining.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reserve">Skip to reservation finder</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Zafri's Reservation home">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span class="brand-text">
+          <span class="brand-name">Zafri's Reservation</span>
+          <span class="brand-sub">Wood-Fired Bistro</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#reserve">Reserve</a>
+        <a class="nav-link" href="#spaces">Spaces</a>
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-btn-reservations" href="#my-reservations">
+          My Reservations
+          <span class="badge-count" id="nav-res-count" aria-label="active reservations">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-label="Restaurant introduction">
+      <img
+        class="hero-bg"
+        src="assets/hero-dining.jpg"
+        alt="Candlelit walnut tables and glowing open-hearth wood oven inside Zafri's Reservation"
+        width="1408"
+        height="768"
+        fetchpriority="high"
+        decoding="async"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Open Tue – Sun · 5:00 PM – 10:30 PM · Portland, OR</p>
+        <h1>Dinner, reserved around your evening.</h1>
+        <p class="hero-lead">
+          Seasonal Pacific Northwest plates finished over white oak. Choose your table, seating space, and dining pace in seconds.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#reserve">Find a Table</a>
+          <a class="btn btn-hero-secondary" href="#menu">Explore Tonight's Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Finder -->
+    <section class="section section-reserve" id="reserve" aria-labelledby="reserve-heading">
+      <div class="container">
+        <div class="booking-card">
+          <div class="booking-card-top">
+            <div>
+              <p class="section-kicker">Instant Table Booking</p>
+              <h2 class="section-title" id="reserve-heading">Find a Dinner Table</h2>
+              <p class="section-desc">Live seat counts update as reservations are confirmed, modified, or cancelled.</p>
+            </div>
+            <div class="storage-pill" id="persistence-pill" title="Where your reservations are stored">
+              <span class="storage-pill-dot" aria-hidden="true"></span>
+              <span id="persistence-label">Saved locally</span>
+            </div>
+          </div>
+
+          <div class="finder-grid">
+            <div class="field-group">
+              <label class="field-label" for="party-size">Party size</label>
+              <select class="field-control" id="party-size" name="partySize">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="7">7 guests</option>
+                <option value="8">8 guests</option>
+                <option value="9">9 guests</option>
+                <option value="10">10 guests</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="reservation-date">Date</label>
+              <input class="field-control" type="date" id="reservation-date" name="date">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="time-preference">Time preference</label>
+              <select class="field-control" id="time-preference" name="timePreference">
+                <option value="all" selected>All dinner times</option>
+                <option value="early">Early (5:00 – 6:30 PM)</option>
+                <option value="prime">Prime (7:00 – 8:00 PM)</option>
+                <option value="late">Late (8:30 – 9:30 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quick-dates" role="group" aria-label="Quick date selection" id="quick-dates"></div>
+
+          <div class="area-filter-row" role="group" aria-label="Filter by seating area" id="area-filters"></div>
+
+          <div class="slots-header">
+            <p class="slots-summary" id="slots-summary" aria-live="polite"></p>
+            <div class="slots-legend" aria-label="Availability legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--open" aria-hidden="true"></span>Available</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--few" aria-hidden="true"></span>Few seats left</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--waitlist" aria-hidden="true"></span>Waitlist</span>
+            </div>
+          </div>
+
+          <div class="slots-grid" id="slots-grid" role="list" aria-label="Available dinner time slots"></div>
+
+          <div class="notice-banner" id="large-party-note" hidden>
+            <strong>Private Dining Note:</strong> For parties of 9–10 guests, the Wine Cellar Booth is recommended. Our team will follow up to confirm shared platters or beverage pairings.
+          </div>
+          <div class="notice-banner" id="monday-note" hidden>
+            <strong>Monday Closure:</strong> Zafri's Reservation is closed on Mondays for cellar and larder prep. Choose Tuesday through Sunday to view open tables.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seating Spaces -->
+    <section class="section" id="spaces" aria-labelledby="spaces-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Atmosphere</p>
+            <h2 class="section-title" id="spaces-heading">Four Dining Spaces</h2>
+            <p class="section-desc">Each section has its own pace, acoustics, and live seat capacity.</p>
+          </div>
+        </div>
+        <div class="spaces-grid" id="spaces-grid"></div>
+      </div>
+    </section>
+
+    <!-- Seasonal Menu Highlights -->
+    <section class="section section-alt" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">From the Hearth</p>
+            <h2 class="section-title" id="menu-heading">Seasonal Dinner Menu</h2>
+            <p class="section-desc">Menu items rotate weekly with local harvests. Dietary markers: V = Vegetarian, VG = Vegan, GF = Gluten-Free.</p>
+          </div>
+        </div>
+
+        <div class="menu-layout">
+          <div>
+            <div class="tablist" role="tablist" aria-label="Menu categories" id="menu-tablist"></div>
+            <div id="menu-tabpanel" role="tabpanel" tabindex="0"></div>
+          </div>
+
+          <aside class="menu-feature-card" aria-label="Chef's tasting highlight">
+            <img
+              src="assets/dinner-table.jpg"
+              alt="Wood-fired sourdough, charred heirloom carrots, seared duck breast with figs, and wine glasses on a stone table"
+              width="1200"
+              height="896"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="menu-feature-body">
+              <h3>Chef's 5-Course Tasting</h3>
+              <p>An unhurried progression of our favorite hearth dishes, served family-style or plated individually for $95 per guest.</p>
+              <a class="btn btn-secondary btn-sm" href="#reserve">Reserve a Tasting Table</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Reservations -->
+    <section class="section" id="my-reservations" aria-labelledby="my-res-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Manage Bookings</p>
+            <h2 class="section-title" id="my-res-heading" tabindex="-1">My Reservations</h2>
+            <p class="section-desc">Look up by confirmation code, guest name, or email. Modify details, export to your calendar, or cancel anytime.</p>
+          </div>
+        </div>
+
+        <div class="reservations-toolbar">
+          <div class="search-wrap">
+            <label class="sr-only" for="res-search">Search reservations by code, name, or email</label>
+            <input
+              class="field-control"
+              type="search"
+              id="res-search"
+              placeholder="Search code (e.g. ZR-482M), name, or email"
+            >
+          </div>
+          <div class="status-filters" role="group" aria-label="Filter reservations by status" id="res-status-filters"></div>
+        </div>
+
+        <div class="reservations-list" id="reservations-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Zafri's Reservation</h3>
+          <p class="footer-text">418 Alder Street, Portland, OR 97205</p>
+          <p class="footer-text">(503) 555-0194</p>
+          <p class="footer-text">reservations@zafrisreservation.example</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Dinner Hours</h3>
+          <p class="footer-text">Tuesday – Sunday: 5:00 PM – 10:30 PM</p>
+          <p class="footer-text">Closed Mondays for cellar &amp; larder prep</p>
+          <p class="footer-text">Last hearth seating at 9:30 PM</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Good to Know</h3>
+          <p class="footer-text">Complimentary valet after 5:30 PM at Alder &amp; 4th</p>
+          <p class="footer-text">Smart casual dress · Heated patio open nightly</p>
+          <p class="footer-text">No cancellation fee up to 2 hours before seating</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Zafri's Reservation. All rights reserved.</span>
+        <span>Demo web app with live seat capacity &amp; calendar export.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reservation / Modify / Waitlist Modal -->
+  <div class="modal-backdrop" id="booking-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="booking-modal-title">Complete Reservation</h2>
+          <p class="modal-subtitle" id="booking-modal-subtitle"></p>
+        </div>
+        <button class="modal-close" type="button" id="booking-modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div id="booking-form-view">
+        <div class="booking-summary-box" id="booking-summary-box">
+          <div class="summary-stats" id="booking-summary-stats"></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="change-slot-btn">Change time</button>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <div id="modify-slot-fields" hidden>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="mod-date">Date</label>
+                <input class="field-control" type="date" id="mod-date" name="modDate">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mod-time">Time</label>
+                <select class="field-control" id="mod-time" name="modTime"></select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="mod-party">Party size</label>
+                <select class="field-control" id="mod-party" name="modParty"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mod-area">Seating space</label>
+                <select class="field-control" id="mod-area" name="modArea"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="guest-name">Full name *</label>
+                <input class="field-control" type="text" id="guest-name" name="guestName" autocomplete="name" required placeholder="Alex Rivera">
+                <p class="field-error" id="err-guest-name" hidden></p>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="guest-phone">Phone number *</label>
+                <input class="field-control" type="tel" id="guest-phone" name="guestPhone" autocomplete="tel" required placeholder="(503) 555-0123">
+                <p class="field-error" id="err-guest-phone" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="guest-email">Email address *</label>
+                <input class="field-control" type="email" id="guest-email" name="guestEmail" autocomplete="email" required placeholder="alex@example.com">
+                <p class="field-error" id="err-guest-email" hidden></p>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="guest-occasion">Occasion</label>
+                <select class="field-control" id="guest-occasion" name="occasion"></select>
+              </div>
+            </div>
+
+            <fieldset class="fieldset-clean">
+              <legend>Dining experience</legend>
+              <div class="experience-grid" id="experience-options"></div>
+            </fieldset>
+
+            <fieldset class="fieldset-clean">
+              <legend>Dietary notes &amp; allergies</legend>
+              <div class="checkbox-grid" id="dietary-options"></div>
+            </fieldset>
+
+            <div class="field-group">
+              <label class="field-label" for="guest-requests">Special requests (optional)</label>
+              <textarea class="field-control" id="guest-requests" name="requests" placeholder="Quiet booth, high chair, wine pairing preference, or celebrating a milestone..."></textarea>
+            </div>
+
+            <p class="field-error" id="form-global-error" role="alert" hidden></p>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" id="booking-cancel-btn">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="booking-submit-btn">Confirm Reservation</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="booking-confirm-view" hidden></div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal-backdrop" id="cancel-modal" hidden>
+    <div class="modal-panel modal-panel--sm" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="cancel-modal-title">Cancel Reservation?</h2>
+          <p class="modal-subtitle" id="cancel-modal-desc"></p>
+        </div>
+        <button class="modal-close" type="button" id="cancel-modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <p style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">
+        Your table seats will be immediately released back into live availability.
+      </p>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="keep-res-btn">Keep Reservation</button>
+        <button class="btn btn-danger" type="button" id="confirm-cancel-res-btn">Yes, Cancel Table</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live region & Toast stack -->
+  <div class="sr-only" id="live-announcer" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
